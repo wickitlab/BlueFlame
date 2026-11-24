@@ -92,6 +92,13 @@ export class ControlPipeClient {
 
   _onData(chunk) {
     this.buffer += chunk;
+    // A peer that never sends a newline must not grow the buffer without bound.
+    if (this.buffer.length > 4 * 1024 * 1024) {
+      this.buffer = "";
+      this._failAll(new Error("control pipe sent an oversized line"));
+      this.socket?.destroy();
+      return;
+    }
     let idx;
     while ((idx = this.buffer.indexOf("\n")) !== -1) {
       const line = this.buffer.slice(0, idx);
