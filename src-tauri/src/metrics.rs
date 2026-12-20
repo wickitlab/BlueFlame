@@ -66,7 +66,11 @@ pub struct MetricsCollector {
 impl Default for MetricsCollector {
     fn default() -> Self {
         Self {
-            sys: Mutex::new(System::new()),
+            // sysinfo 0.40 moved the OS-support check into the constructors, so `new` is
+            // fallible now. An Err means sysinfo does not support this OS at all, which
+            // cannot happen on the platforms BlueFlame builds for, and `Default` has no
+            // way to report it.
+            sys: Mutex::new(System::new().expect("sysinfo does not support this platform")),
         }
     }
 }
