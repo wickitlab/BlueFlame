@@ -54,8 +54,8 @@ Chrome. The core browser and the Claude channel are built in parallel.
       the maintainer. Done when: an installed copy updates itself from a signed release.
 - [ ] **Opera GX import**: bookmarks and history, never passwords. Done when: one action imports
       both from Opera GX's profile.
-- [ ] **Windows build and installer in CI**: CI builds only on Linux today. Done when: CI runs a full
-      `tauri build` on Windows and publishes a signed installer on release.
+- [ ] **Windows installer in CI**: CI builds the Windows app on every pull request, without an
+      installer. Done when: CI publishes a signed installer on release.
 - [ ] **Clear the 8 open Dependabot alerts**. Done when: the alert count is at or near zero.
 - [ ] **Password locker build**, after the design is signed off.
 - [ ] **Claude control channel, phase 2**: package the bridge as a one-click Claude desktop

@@ -25,9 +25,10 @@ cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings &
 cd mcp-bridge && pnpm install && pnpm test   # only when mcp-bridge/ changes
 ```
 
-CI runs the frontend checks and the Rust checks as separate jobs; both must be green. There is
-no `tauri build` gate in CI yet (see ROADMAP.md); please still build the desktop app locally
-before a proxy or filter change, since a broken bundle only shows there.
+CI runs three jobs, and all must be green: the frontend checks, the Rust checks on Linux, and a
+Windows job with the Rust checks, the Claude bridge's tests and `tauri build`. That build makes no
+installer and nothing opens the app, so please still run the desktop app locally before a proxy or
+filter change.
 
 ## House style
 

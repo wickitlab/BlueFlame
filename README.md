@@ -33,7 +33,7 @@ Built with Tauri v2 (Rust), a Preact + Vite frontend and SQLite for local storag
 | Windows integration | `webview2-com` (WebView2 DevTools calls, named pipe, ACLs) |
 | Android | Tauri Android project with a `shouldInterceptRequest` WebView client |
 | Claude bridge | Node stdio MCP server in `mcp-bridge/` (`@modelcontextprotocol/sdk`) |
-| CI | GitHub Actions (frontend, Rust, secret and dependency scan) |
+| CI | GitHub Actions (frontend, Rust on Linux and Windows, secret and dependency scan) |
 
 ## Prerequisites
 
@@ -216,7 +216,7 @@ BlueFlame/
   scripts/              Design-token drift check, build guards, screenshot script
   public/               Static assets served by Vite
   assets/               README banner, logo, social preview and icons
-  .github/workflows/    CI (frontend and Rust jobs) and the security scan
+  .github/workflows/    CI (frontend, Rust and Windows jobs) and the security scan
 ```
 
 ## Security
@@ -233,7 +233,7 @@ BlueFlame is a local-only application with no telemetry, analytics or remote con
 From [ROADMAP.md](ROADMAP.md), where the maintainer owns the order. BlueFlame is on the path to v1.0.0 as a daily-driver browser.
 
 - CA private key in the TPM (it is a plain PEM file today), then a built-in password locker (the design is in [docs/password-locker.md](docs/password-locker.md))
-- Default-browser registration on Windows, multiple windows, a signed update mechanism, Opera GX bookmark and history import, and a Windows build with a signed installer in CI (CI builds on Linux only today)
+- Default-browser registration on Windows, multiple windows, a signed update mechanism, Opera GX bookmark and history import, and a signed Windows installer from CI (CI builds the Windows app today, without an installer)
 - Claude control channel phase 2: a one-click Claude desktop extension for the bridge
 - A usability and accessibility pass across every screen
 - macOS and Linux CA auto-install, and Linux parity for the CA key protection, the Claude control channel, tab events and the password locker
