@@ -23,6 +23,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   tabs (#115).
 - Border contrast raised to 3:1 from the WickIT kit (#120).
 - Standard CI, security scan and monthly Dependabot workflows (#95).
+- CI also builds the app on Windows, with the Rust and Claude bridge tests.
 
 ### Fixed
 
