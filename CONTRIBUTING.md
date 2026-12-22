@@ -21,7 +21,7 @@ libssl-dev libayatana-appindicator3-dev librsvg2-dev`; install the equivalents l
 ```bash
 pnpm tsc --noEmit
 pnpm build
-cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --all
+cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings --force-warn deprecated && cargo test --all
 cd mcp-bridge && pnpm install && pnpm test   # only when mcp-bridge/ changes
 ```
 

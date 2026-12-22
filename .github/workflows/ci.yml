@@ -62,8 +62,10 @@ jobs:
       - name: Format check
         run: cd src-tauri && cargo fmt --check
 
+      # Every warning fails the run, except a package saying that a call will go away one day. That
+      # one is only shown, or it would hold up an update that works.
       - name: Clippy
-        run: cd src-tauri && cargo clippy --all-targets -- -D warnings
+        run: cd src-tauri && cargo clippy --all-targets -- -D warnings --force-warn deprecated
 
       - name: Test
         run: cd src-tauri && cargo test --all
@@ -98,7 +100,7 @@ jobs:
 
       - name: Clippy
         working-directory: src-tauri
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --all-targets -- -D warnings --force-warn deprecated
 
       - name: Test
         working-directory: src-tauri

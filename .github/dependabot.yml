@@ -36,10 +36,11 @@ updates:
         update-types: ["version-update:semver-major"]
       # A new Tauri minor is made by hand, here and above. The app uses Tauri's "unstable" part,
       # which can change in a minor, and Cargo.toml has to follow Tauri's webview2-com and windows.
+      # Nothing lists a new one, so look for it when the bigger steps are made.
       - dependency-name: "tauri*"
         update-types: ["version-update:semver-minor"]
 
-  # Workflows name their actions by major version, so every update here is a big step.
+  # updates.yml only merges npm and Cargo files. These wait for a person, so they come less often.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
