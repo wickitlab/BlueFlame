@@ -216,7 +216,7 @@ BlueFlame/
   scripts/              Design-token drift check, build guards, screenshot script
   public/               Static assets served by Vite
   assets/               README banner, logo, social preview and icons
-  .github/workflows/    CI (frontend, Rust and Windows jobs) and the security scan
+  .github/workflows/    CI (frontend, Rust and Windows jobs), security scan, weekly updates
 ```
 
 ## Security
