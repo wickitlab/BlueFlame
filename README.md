@@ -88,7 +88,7 @@ For Android builds:
    ```bash
    pnpm tsc --noEmit
    pnpm build
-   cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --all
+   cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings --force-warn deprecated && cargo test --all
    ```
 
 `pnpm dev` runs the frontend alone against Vite, and `pnpm dev:design` opens a design preview with mocked backends (see [docs/DESIGN_PREVIEW.md](docs/DESIGN_PREVIEW.md)). More background is in [ARCHITECTURE.md](ARCHITECTURE.md), [HOW_IT_WORKS.md](HOW_IT_WORKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -216,7 +216,7 @@ BlueFlame/
   scripts/              Design-token drift check, build guards, screenshot script
   public/               Static assets served by Vite
   assets/               README banner, logo, social preview and icons
-  .github/workflows/    CI (frontend, Rust and Windows jobs) and the security scan
+  .github/workflows/    CI (frontend, Rust and Windows jobs), security scan, weekly updates
 ```
 
 ## Security

@@ -166,7 +166,10 @@ store and delete `<app_data>/ca/`.
 
 - `Cargo.toml` pins major versions for every direct dep.
 - `package.json` uses caret ranges; `pnpm-lock.yaml` records resolved versions.
-- Dependabot config lives at `.github/dependabot.yml` per the README.
+- Dependabot proposes updates (`.github/dependabot.yml`). `updates.yml` merges the
+  small ones by itself: patches and minors that passed every test, with only
+  versions from the usual registries that are at least 7 days old. Bigger steps
+  are made by hand.
 - CI runs build + test (`.github/workflows/ci.yml` per the README).
 
 ## Vulnerability disclosure

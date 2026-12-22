@@ -1,43 +1,54 @@
 version: 2
-updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+
+# npm and Rust share one pull request a month: the Tauri packages exist on both sides and have to
+# move together.
+multi-ecosystem-groups:
+  monthly:
     schedule:
       interval: "monthly"
-    labels:
-      - "dependencies"
     commit-message:
       prefix: "chore"
-    groups:
-      npm-patch:
-        update-types: ["patch"]
-      npm-updates:
-        update-types: ["minor", "major"]
+
+updates:
+  # Small steps only, and nothing released in the last week. updates.yml merges them once every
+  # test passed. Bigger steps are planned by hand, and updates.yml lists them: every major, and for
+  # Rust also a minor below 1.0.0. Security fixes do not follow these rules.
+  - package-ecosystem: "npm"
+    directories: ["/", "/mcp-bridge"]
+    multi-ecosystem-group: "monthly"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@tauri-apps/*"
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: "cargo"
     directory: "/src-tauri"
-    schedule:
-      interval: "monthly"
-    labels:
-      - "dependencies"
-    commit-message:
-      prefix: "chore"
-    groups:
-      cargo-patch:
-        update-types: ["patch"]
-      cargo-updates:
-        update-types: ["minor", "major"]
+    multi-ecosystem-group: "monthly"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # A new Tauri minor is made by hand, here and above. The app uses Tauri's "unstable" part,
+      # which can change in a minor, and Cargo.toml has to follow Tauri's webview2-com and windows.
+      # Nothing lists a new one, so look for it when the bigger steps are made.
+      - dependency-name: "tauri*"
+        update-types: ["version-update:semver-minor"]
 
+  # updates.yml only merges npm and Cargo files. These wait for a person, so they come less often.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
-    labels:
-      - "ci"
+      interval: "quarterly"
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "chore"
     groups:
-      github-actions-patch:
-        update-types: ["patch"]
-      github-actions-updates:
-        update-types: ["minor", "major"]
+      github-actions:
+        patterns: ["*"]
