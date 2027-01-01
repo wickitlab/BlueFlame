@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2",
-    "lucide-react": "^1.92.0",
+    "lucide-react": "^1.96.0",
     "preact": "^11.3.0"
   },
   "devDependencies": {
@@ -25,7 +25,7 @@
     "@tauri-apps/cli": "^2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.4"
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6"
   }
 }
